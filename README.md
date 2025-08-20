@@ -12,7 +12,7 @@
 ## Auth
 * `POST /auth/jwt/create` → `{access, refresh}`
 * Use header: `Authorization: Bearer <access>`
-## Core Enpoints
+## Core Endpoints
 * `GET/POST /api/cases/`
 * `GET /api/cases/{id}/`
 * `POST /api/cases/{id}/notes/`
