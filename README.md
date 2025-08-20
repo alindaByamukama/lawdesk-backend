@@ -18,6 +18,8 @@
 * `POST /api/cases/{id}/notes/`
 * `GET /api/cases/{id}/notes/list/`
 * `PATCH /api/cases/{id}/status/` → `{"status":"OPEN|ADJOURNED|CLOSED|PENDING"}`
+* `POST /api/cases/{id}/quick_note/`
+* `GET/PATCH/DELETE /api/notes/{id}/`
 
 **Query helpers:**
 * `?search=<client_or_case_number>`
