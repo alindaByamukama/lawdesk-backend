@@ -47,6 +47,13 @@ class CaseListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
 
+@extend_schema(
+    tags=["Notes"],
+    summary="Add a note to a case",
+    request=NoteSerializer,
+    responses=NoteSerializer,
+    examples=[OpenApiExample("Add Note", request_only=True, value={"body":"Adjourned to 14/10"})],
+)
 class CaseNoteCreateView(generics.CreateAPIView):
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = NoteSerializer
