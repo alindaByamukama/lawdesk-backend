@@ -92,6 +92,13 @@ class CaseNoteListView(generics.ListAPIView):
         return Note.objects.filter(
             case_id=self.kwargs['pk'], case__owner=self.request.user).order_by('-created_at')
 
+@extend_schema(
+    tags=["Cases"],
+    summary="Update case status",
+    description="Patch just the status field. Allowed: OPEN, ADJOURNED, CLOSED, PENDING.",
+    examples=[OpenApiExample("Close Case", request_only=True, value={"status":"CLOSED"})],
+    responses={"200": {"type": "object", "properties": {"id": {"type":"integer"}, "status": {"type":"string"}}}},
+)
 class CaseStatusUpdateView(generics.UpdateAPIView):
     permission_classes = [permissions.IsAuthenticated]
     queryset = CaseFile.objects.all()
