@@ -150,8 +150,15 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     'TITLE': 'LawDesk API',
-    'DESCRIPTION': 'Backend-only MVP for matters, notes, next hearing date.',
+    'DESCRIPTION': 'MVP legal case management backend for small scale legal practitioners in Uganda',
     'VERSION': '0.1.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'TAGS': [
+        {'name': 'Auth', 'description': 'JWT login, refresh, user management'}, 
+        {'name': 'Cases', 'description': 'CaseFile CRUD operations'}, 
+        {'name': 'Notes', 'description': 'Managing case notes - create/list/edit/delete'}
+    ],
 }
 
 CORS_ALLOWED_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173']
