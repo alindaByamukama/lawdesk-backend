@@ -52,3 +52,19 @@ class CaseNoteListView(generics.ListAPIView):
     def get_queryset(self):
         return Note.objects.filter(
             case_id=self.kwargs['pk'], case__owner=self.request.user).order_by('-created_at')
+
+class CaseStatusUpdateView(generics.UpdateAPIView):
+    permission_classes = [permissions.IsAuthenticated]
+    queryset = CaseFile.objects.all()
+    serializer_class = CaseCreateSerializer
+
+    def patch(self, request, *args, **kwargs):
+        case = self.get_object()
+        new_status = request.data.get('status')
+
+        if not new_status:
+            return Response({"detail": "Missing status field."}, status=status.HTTP_400_BAD_REQUEST)
+
+        case.status = new_status
+        case.save()
+        return Response({"id": case.id, "status": case.status})
