@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import CaseFile, Note
+from datetime import date
 
 class NoteSerializer(serializers.ModelSerializer):
     class Meta:
@@ -51,6 +52,11 @@ class CaseCreateSerializer(serializers.ModelSerializer):
         key = v.strip().upper()
         return aliases.get(v.strip().lower(), key)
     
+    def validate_next_hearing_date(self, validator):
+        if validator and validator.date() < date.today():
+            raise serializers.ValidationError("Next hearing date must be in the future.")
+        return validator
+
     class Meta:
         model = CaseFile
         fields = ['client_name', 'case_number', 'court', 'status', 'next_hearing_date']
