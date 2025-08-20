@@ -10,6 +10,27 @@ class IsOwner(permissions.BasePermission):
     def has_object_permission(self, request, view, obj):
         return getattr(obj, 'owner_id', None) == request.user.id
 
+@extend_schema(
+    tags=["Cases"],
+    summary="List & create cases",
+    description="List your cases (with search/filter/order) or create a new case.",
+    parameters=[
+        OpenApiParameter(name="search", description="Search client_name or case_number", required=False, type=str),
+        OpenApiParameter(name="status", description="Filter by status (OPEN|ADJOURNED|CLOSED|PENDING)", required=False, type=str),
+        OpenApiParameter(name="next_hearing_date__gte", description="Next hearing on/after YYYY-MM-DD", required=False, type=str),
+        OpenApiParameter(name="next_hearing_date__lte", description="Next hearing on/before YYYY-MM-DD", required=False, type=str),
+        OpenApiParameter(name="ordering", description="Sort by next_hearing_date or created_at", required=False, type=str),
+        OpenApiParameter(name="page", description="Page number", required=False, type=int),
+        OpenApiParameter(name="page_size", description="Items per page (max 100)", required=False, type=int),
+    ],
+    examples=[
+        OpenApiExample(
+            "Create Case",
+            request_only=True,
+            value={"client_name":"Jane Doe","case_number":"LD-002","court":"Makindye","status":"OPEN","next_hearing_date":"2025-10-01"},
+        )
+    ],
+)
 class CaseListCreateView(generics.ListCreateAPIView):
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = CaseListSerializer
