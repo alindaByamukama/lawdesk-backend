@@ -6,6 +6,9 @@ class NoteSerializer(serializers.ModelSerializer):
         model = Note
         fields = ['id', 'author', 'body', 'created_at']
         read_only_fields = ['id', 'created_at', 'author']
+    def get_author(self, obj):
+        user = obj.author
+        return {'id': user.id, 'username': getattr(user, 'username', None)}
 
 class CaseListSerializer(serializers.ModelSerializer):
     last_note = serializers.SerializerMethodField()
