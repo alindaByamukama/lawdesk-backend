@@ -78,7 +78,12 @@ class CaseDetailView(generics.RetrieveAPIView):
         if obj.owner_id != self.request.user.id:
             raise NotFound("Case not found.")
         return obj
-    
+
+@extend_schema(
+    tags=["Notes"],
+    summary="List notes for a case",
+    responses=NoteSerializer,
+)
 class CaseNoteListView(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = NoteSerializer
