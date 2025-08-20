@@ -24,6 +24,6 @@ urlpatterns = [
     path('auth/', include('djoser.urls.jwt')),
     path('api/', include('cases.urls')),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
-    path('swagger/', SpectacularSwaggerView.as_view(), name='swagger'),
+    path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger'),
     path('redoc/', SpectacularRedocView.as_view(), name='redoc'),
 ]
