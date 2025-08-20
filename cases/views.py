@@ -114,3 +114,16 @@ class CaseStatusUpdateView(generics.UpdateAPIView):
         case.status = new_status
         case.save()
         return Response({"id": case.id, "status": case.status})
+    
+@extend_schema(
+    tags=['Notes'], 
+    summary='Quick note', 
+    examples=[OpenApiExample("Quick Note", request_only=True, value={"body":"Served summons today"}),]
+)
+class CaseQuickNoteView(generics.CreateAPIView):
+    permission_classes = [permissions.IsAuthenticated]
+    serializer_class = NoteSerializer
+
+    def perform_create(self, serializer):
+        case = get_object_or_404(CaseFile, pk=self.kwargs['pk'], owner=self.request.user)
+        serializer.save(case=case, author=self.request.user)
