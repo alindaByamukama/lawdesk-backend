@@ -7,6 +7,6 @@ urlpatterns = [
     path('cases/<int:pk>/notes/', CaseNoteCreateView.as_view(), name='case-note-create'),
     path('cases/<int:pk>/notes/list/', CaseNoteListView.as_view(), name='case-note-list'),
     path('cases/<int:pk>/status/', CaseStatusUpdateView.as_view(), name='case-status-update'),
-    path('cases/<int:pk>/quick-note/', CaseQuickNoteView.as_view(), name='case-quick-note'),
+    path('cases/<int:pk>/quick_note/', CaseQuickNoteView.as_view(), name='case-quick-note'),
     path('notes/<int:pk>/', NoteDetailView.as_view(), name='note-detail'),
 ]
