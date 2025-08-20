@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import CaseListCreateView, CaseNoteCreateView, CaseDetailView, CaseNoteListView
+from .views import CaseListCreateView, CaseNoteCreateView, CaseDetailView, CaseNoteListView, CaseStatusUpdateView
 
 urlpatterns = [
     path('cases/', CaseListCreateView.as_view(), name='case-list-create'),
