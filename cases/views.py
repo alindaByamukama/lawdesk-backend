@@ -127,3 +127,14 @@ class CaseQuickNoteView(generics.CreateAPIView):
     def perform_create(self, serializer):
         case = get_object_or_404(CaseFile, pk=self.kwargs['pk'], owner=self.request.user)
         serializer.save(case=case, author=self.request.user)
+
+@extend_schema(
+    tags=['Notes'],
+    summary='Note details / edit /delete',
+)
+class NoteDetailView(generics.RetrieveUpdateDestroyAPIView):
+    permission_classes = [permissions.IsAuthenticated]
+    serializer_class = NoteSerializer
+
+    def get_queryset(self):
+        return Note.objects.filter(case__owner=self.request.user)
