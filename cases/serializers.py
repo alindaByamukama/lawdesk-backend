@@ -45,7 +45,7 @@ class CaseCreateSerializer(serializers.ModelSerializer):
         required=False,
         allow_null=True,
     )
-    status = serializers.CharField(required=False, default="OPEN")
+    status = serializers.CharField(required=False, choices=["OPEN","ADJOURNED","CLOSED","PENDING"])
 
     def validate_status(self, v):
         aliases = {"pending": "PENDING", "open": "OPEN", "adjourned": "ADJOURNED", "closed": "CLOSED"}
