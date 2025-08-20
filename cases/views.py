@@ -56,6 +56,11 @@ class CaseNoteCreateView(generics.CreateAPIView):
         case = get_object_or_404(CaseFile, pk=case_id, owner=self.request.user)
         serializer.save(case=case, author=self.request.user)
 
+@extend_schema(
+    tags=["Cases"],
+    summary="Retrieve a case",
+    responses=CaseListSerializer,
+)
 class CaseDetailView(generics.RetrieveAPIView):
     permission_classes = [permissions.IsAuthenticated, IsOwner]
     queryset = CaseFile.objects.all()
