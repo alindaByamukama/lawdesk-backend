@@ -1,7 +1,14 @@
 from django.urls import path
-from .views import CaseListCreateView, CaseNoteCreateView, CaseDetailView, CaseNoteListView, CaseStatusUpdateView, CaseQuickNoteView, NoteDetailView
+from .views import (
+    ClientListCreateView, ClientDetailView,
+    CaseListCreateView, CaseNoteCreateView, CaseDetailView,
+    CaseNoteListView, CaseStatusUpdateView, CaseQuickNoteView,
+    NoteDetailView
+)
 
 urlpatterns = [
+    path('clients/', ClientListCreateView.as_view(), name='client-list-create'),
+    path('clients/<int:pk>/', ClientDetailView.as_view(), name='client-detail'),
     path('cases/', CaseListCreateView.as_view(), name='case-list-create'),
     path('cases/<int:pk>/', CaseDetailView.as_view(), name='case-detail'),
     path('cases/<int:pk>/notes/', CaseNoteCreateView.as_view(), name='case-note-create'),
