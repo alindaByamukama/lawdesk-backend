@@ -29,5 +29,9 @@ staticfiles/
 .DS_Store
 Thumbs.db
 
+<<<<<<< Updated upstream
 # Other
+=======
+other files
+>>>>>>> Stashed changes
 notes.md
