@@ -174,3 +174,17 @@ Use header: `Authorization: Bearer <access_token>`
 | `ADJOURNED` | Hearing postponed |
 | `PENDING` | Awaiting action |
 | `CLOSED` | Matter concluded |
+
+## Known Limitations
+
+### Session persistence
+Streamlit's `st.session_state` does not survive a full browser page refresh.
+Refreshing the browser will clear the JWT token and return the user to the
+landing page. This is a known Streamlit limitation.
+
+**Workaround:** Users should avoid refreshing the browser mid-session.
+Navigate using the in-app buttons instead.
+
+**Future consideration:** Migrating to a more robust frontend (e.g. Next.js)
+would allow token storage in httpOnly cookies or localStorage, enabling
+persistent sessions across refreshes.
